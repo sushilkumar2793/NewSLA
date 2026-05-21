@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import dayjs from "dayjs";
+import { FiCalendar, FiRefreshCw, FiTable } from "react-icons/fi";
 import { useSummary } from "../../hooks/useSummary";
 import { useTheme } from "../../contexts/ThemeContext";
 
@@ -80,13 +81,49 @@ export default function DlpData() {
     <div className="space-y-5 animate-fade-in-up">
       {/* HEADER */}
 
-      <div className="header-gradient rounded-2xl p-5 flex items-center justify-between">
-        <div className="flex items-center gap-3 z-10">
-          <div className="h-2 w-2 rounded-full bg-cyan-400 animate-pulse-glow" />
-          <h2 className="font-bold text-base text-white tracking-tight">DLP Data</h2>
+      <div className="header-gradient rounded-2xl p-5 flex flex-col gap-5 xl:flex-row xl:items-center xl:justify-between">
+        <div className="flex items-center gap-4 z-10">
+          <div className="inline-flex h-12 w-12 items-center justify-center rounded-3xl bg-cyan-500/10 text-cyan-300 border border-cyan-400/10 animate-float">
+            <FiTable className="text-2xl" />
+          </div>
+          <div>
+            <div className="text-sm uppercase tracking-[0.24em] text-cyan-200/80">Report</div>
+            <h2 className="font-bold text-2xl text-white tracking-tight">DLP Data</h2>
+          </div>
         </div>
 
-        <div className="flex items-center gap-3 z-10 flex-wrap justify-end">
+        <div className="grid gap-4 sm:grid-cols-3 z-10 w-full xl:w-auto">
+          <div className="kpi-card animate-fade-in-up">
+            <div className="flex items-center justify-between gap-3">
+              <div className="kpi-icon bg-cyan-500/10 text-cyan-200"><FiCalendar className="text-xl" /></div>
+              <span className="text-xs uppercase tracking-[0.18em] text-slate-400">Period</span>
+            </div>
+            <div className="mt-4 kpi-value">{fromDate} → {toDate}</div>
+            <div className="kpi-label">Selected range</div>
+          </div>
+
+          <div className="kpi-card animate-fade-in-up">
+            <div className="flex items-center justify-between gap-3">
+              <div className="kpi-icon bg-slate-800/40 text-cyan-200"><FiRefreshCw className="text-xl" /></div>
+              <span className="text-xs uppercase tracking-[0.18em] text-slate-400">Rows</span>
+            </div>
+            <div className="mt-4 kpi-value">{rows.length.toLocaleString()}</div>
+            <div className="kpi-label">Total records loaded</div>
+          </div>
+
+          <div className="kpi-card animate-fade-in-up">
+            <div className="flex items-center justify-between gap-3">
+              <div className="kpi-icon bg-blue-500/10 text-blue-300"><FiTable className="text-xl" /></div>
+              <span className="text-xs uppercase tracking-[0.18em] text-slate-400">Page</span>
+            </div>
+            <div className="mt-4 kpi-value">{page + 1}/{Math.max(1, Math.ceil(rows.length / pageSize))}</div>
+            <div className="kpi-label">Current page size</div>
+          </div>
+        </div>
+      </div>
+
+      <div className="header-gradient rounded-2xl p-5 flex items-center justify-between gap-4 flex-wrap">
+        <div className="flex items-center gap-3 z-10 flex-wrap">
           <input
             type="date"
             value={fromDate}
@@ -100,20 +137,25 @@ export default function DlpData() {
             onChange={(e) => setToDate(e.target.value)}
             className="glass-input px-4 py-2.5 text-sm"
           />
-
-          <button
-            onClick={loadDlpData}
-            disabled={loading}
-            className="btn-futuristic px-6 py-2.5 text-sm"
-          >
-            {loading ? (
-              <span className="flex items-center gap-2">
-                <span className="spinner-futuristic" />
-                Loading...
-              </span>
-            ) : "Submit"}
-          </button>
         </div>
+
+        <button
+          onClick={loadDlpData}
+          disabled={loading}
+          className="btn-futuristic px-6 py-2.5 text-sm"
+        >
+          {loading ? (
+            <span className="flex items-center gap-2">
+              <span className="spinner-futuristic" />
+              Loading...
+            </span>
+          ) : (
+            <span className="flex items-center gap-2">
+              <FiRefreshCw className="text-base" />
+              Submit
+            </span>
+          )}
+        </button>
       </div>
 
       {/* TABLE */}

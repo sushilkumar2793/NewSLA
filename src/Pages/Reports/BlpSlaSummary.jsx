@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import dayjs from "dayjs";
+import { FiBarChart2, FiShield, FiTrendingUp, FiRefreshCw } from "react-icons/fi";
 
 import {
   Chart as ChartJS,
@@ -421,12 +422,17 @@ export default function BlpSlaSummary() {
 
       {/* HEADER */}
 
-      <div className="header-gradient rounded-2xl p-5 flex items-center justify-between">
-        <div className="flex items-center gap-3 z-10">
-          <div className="h-2 w-2 rounded-full bg-purple-400 animate-pulse-glow" />
-          <h2 className="font-bold text-base text-white tracking-tight whitespace-nowrap">
-            BLP SLA Summary
-          </h2>
+      <div className="header-gradient rounded-2xl p-5 flex flex-col gap-5 xl:flex-row xl:items-center xl:justify-between">
+        <div className="flex items-center gap-4 z-10">
+          <div className="inline-flex h-12 w-12 items-center justify-center rounded-3xl bg-purple-500/10 text-purple-200 border border-purple-400/10 animate-float">
+            <FiBarChart2 className="text-2xl" />
+          </div>
+          <div>
+            <div className="text-sm uppercase tracking-[0.24em] text-purple-200/80">SLA Analytics</div>
+            <h2 className="font-bold text-2xl text-white tracking-tight whitespace-nowrap">
+              BLP SLA Summary
+            </h2>
+          </div>
         </div>
 
         <div className="flex items-center gap-3 z-10 flex-wrap justify-end">
@@ -498,7 +504,12 @@ export default function BlpSlaSummary() {
                 <span className="spinner-futuristic" />
                 Loading...
               </span>
-            ) : "Submit"}
+            ) : (
+              <span className="flex items-center gap-2">
+                <FiRefreshCw className="text-base" />
+                Submit
+              </span>
+            )}
           </button>
 
           <button
@@ -510,8 +521,36 @@ export default function BlpSlaSummary() {
         </div>
       </div>
 
-      
-      
+      {kpiData && (
+        <div className="grid gap-5 lg:grid-cols-3">
+          <div className="kpi-card animate-fade-in-up">
+            <div className="flex items-center justify-between gap-3">
+              <div className="kpi-icon bg-cyan-500/10 text-cyan-200"><FiBarChart2 className="text-xl" /></div>
+              <span className="kpi-trend kpi-trend-up">{kpiData.tier8.compliancePct}%</span>
+            </div>
+            <div className="mt-5 kpi-value">{kpiData.tier8.avg}%</div>
+            <div className="kpi-label">8Hr SLA average</div>
+          </div>
+
+          <div className="kpi-card animate-fade-in-up">
+            <div className="flex items-center justify-between gap-3">
+              <div className="kpi-icon bg-purple-500/10 text-purple-200"><FiShield className="text-xl" /></div>
+              <span className="kpi-trend kpi-trend-up">{kpiData.tier12.compliancePct}%</span>
+            </div>
+            <div className="mt-5 kpi-value">{kpiData.tier12.avg}%</div>
+            <div className="kpi-label">12Hr SLA average</div>
+          </div>
+
+          <div className="kpi-card animate-fade-in-up">
+            <div className="flex items-center justify-between gap-3">
+              <div className="kpi-icon bg-orange-500/10 text-orange-200"><FiTrendingUp className="text-xl" /></div>
+              <span className="kpi-trend kpi-trend-up">{kpiData.tier24.compliancePct}%</span>
+            </div>
+            <div className="mt-5 kpi-value">{kpiData.tier24.avg}%</div>
+            <div className="kpi-label">24Hr SLA average</div>
+          </div>
+        </div>
+      )}
 
       {/* CHARTS */}
 
